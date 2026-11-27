@@ -1,0 +1,384 @@
+---
+// Dirección del lugar
+const direccion = {
+    nombre: 'Cabañas Alpinas El Limo',
+    linea1: 'Cantón El Limo, distrito de Metapán',
+    linea2: 'Municipio de Santa Ana Norte, El Salvador',
+    referencia: 'Reserva de la Biosfera Trifinio Fraternidad',
+};
+
+// Enlace oficial de Google Maps
+const enlaceMaps = 'https://maps.app.goo.gl/6P1nP23CWx3Q9qwW6';
+
+// URL para el mapa embebido
+const busqueda = encodeURIComponent('Cabañas Alpinas El Limo, Metapán, El Salvador');
+const mapaEmbed = `https://www.google.com/maps?q=${busqueda}&output=embed`;
+
+// Texto completo para copiar rápido
+const textoDireccionCompleta = `${direccion.nombre}, ${direccion.linea1}, ${direccion.linea2}`;
+---
+
+<section class="ubicacion-wrapper" id="ubicacion">
+    <div class="ubicacion-contenedor">
+        <!-- Encabezado Editorial -->
+        <header class="encabezado-seccion">
+            <span class="etiqueta-superior">Ubicación & Acceso</span>
+            <h2>¿Dónde estamos?</h2>
+            <div class="separador-alpino" aria-hidden="true"></div>
+            <p class="subtitulo">
+                Un refugio de montaña accesible, rodeado de bosque nebuloso en el norte de Santa Ana.
+            </p>
+        </header>
+
+        <div class="grid-ubicacion">
+            <!-- Tarjeta de Información -->
+            <div class="tarjeta-info">
+                <div class="cabecera-tarjeta">
+                    <span class="badge-biosfera">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+                        {direccion.referencia}
+                    </span>
+                    <h3>{direccion.nombre}</h3>
+                </div>
+
+                <ul class="lista-detalles">
+                    <li>
+                        <div class="icono-detalle">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <strong>Dirección</strong>
+                            <p>{direccion.linea1}</p>
+                            <p>{direccion.linea2}</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Nota destacada de acceso vehicular -->
+                <div class="caja-acceso">
+                    <div class="icono-acceso">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    </div>
+                    <div>
+                        <strong>Acceso vehicular cómodo</strong>
+                        <p>
+                            Acceso en vehículo tipo <strong>sedán y microbús</strong> hasta la Cabaña Alpina Amaris.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="acciones-ubicacion">
+                    <a
+                        href={enlaceMaps}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-primario"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                        Cómo llegar en Maps
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn-secundario"
+                        id="btn-copiar-direccion"
+                        data-direccion={textoDireccionCompleta}
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        <span id="texto-copiar">Copiar dirección</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mapa Embebido -->
+            <div class="marco-mapa">
+                <iframe
+                    src={mapaEmbed}
+                    title="Mapa de ubicación de Cabañas Alpinas El Limo"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                ></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const btnCopiar = document.getElementById('btn-copiar-direccion');
+    const textoCopiar = document.getElementById('texto-copiar');
+
+    btnCopiar?.addEventListener('click', async () => {
+        const direccion = btnCopiar.getAttribute('data-direccion') || '';
+        try {
+            await navigator.clipboard.writeText(direccion);
+            if (textoCopiar) {
+                textoCopiar.textContent = '¡Dirección copiada!';
+                btnCopiar.classList.add('copiado');
+                setTimeout(() => {
+                    textoCopiar.textContent = 'Copiar dirección';
+                    btnCopiar.classList.remove('copiado');
+                }, 2500);
+            }
+        } catch {
+            // Fallback por si el navegador bloquea el portapapeles
+            window.prompt('Copia la dirección:', direccion);
+        }
+    });
+</script>
+
+<style>
+    .ubicacion-wrapper {
+        --verde-bosque: #1e3a29;
+        --verde-medio: #2f573f;
+        --acento-madera: #b8834a;
+        --fondo-crema: #f7f8f5;
+        --texto-principal: #1f2922;
+        --texto-suave: #5a665e;
+
+        background-color: var(--fondo-crema);
+        padding: 80px 20px;
+        border-top: 1px solid rgba(30, 58, 41, 0.07);
+    }
+
+    .ubicacion-contenedor {
+        max-width: 1180px;
+        margin: 0 auto;
+    }
+
+    /* Encabezado */
+    .encabezado-seccion {
+        text-align: center;
+        max-width: 650px;
+        margin: 0 auto 48px;
+    }
+
+    .etiqueta-superior {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--acento-madera);
+        background: rgba(184, 131, 74, 0.12);
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+    }
+
+    h2 {
+        font-size: clamp(2rem, 3.5vw, 2.6rem);
+        color: var(--verde-bosque);
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+
+    .separador-alpino {
+        width: 56px;
+        height: 3px;
+        background: var(--acento-madera);
+        margin: 16px auto;
+        border-radius: 2px;
+    }
+
+    .subtitulo {
+        color: var(--texto-suave);
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Layout Principal */
+    .grid-ubicacion {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: stretch;
+    }
+
+    @media (min-width: 920px) {
+        .grid-ubicacion {
+            grid-template-columns: 1fr 1.35fr;
+            gap: 32px;
+        }
+    }
+
+    /* Tarjeta Izquierda */
+    .tarjeta-info {
+        background-color: #ffffff;
+        border-radius: 20px;
+        padding: 32px 28px;
+        border: 1px solid rgba(30, 58, 41, 0.08);
+        box-shadow: 0 12px 32px rgba(30, 58, 41, 0.06);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .badge-biosfera {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--verde-medio);
+        background-color: rgba(47, 87, 63, 0.09);
+        padding: 6px 12px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+    }
+
+    .tarjeta-info h3 {
+        color: var(--verde-bosque);
+        font-size: 1.55rem;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.25;
+    }
+
+    .lista-detalles {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lista-detalles li {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .icono-detalle {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background-color: var(--fondo-crema);
+        color: var(--verde-bosque);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+    }
+
+    .lista-detalles strong {
+        display: block;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--texto-suave);
+        margin-bottom: 4px;
+    }
+
+    .lista-detalles p {
+        margin: 2px 0;
+        color: var(--texto-principal);
+        font-size: 1rem;
+        line-height: 1.45;
+    }
+
+    /* Caja destacada de acceso vehicular */
+    .caja-acceso {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background-color: rgba(184, 131, 74, 0.09);
+        border-left: 4px solid var(--acento-madera);
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .icono-acceso {
+        color: var(--acento-madera);
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .caja-acceso strong {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--verde-bosque);
+        margin-bottom: 4px;
+    }
+
+    .caja-acceso p {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--texto-principal);
+        line-height: 1.5;
+    }
+
+    /* Botones */
+    .acciones-ubicacion {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 4px;
+    }
+
+    .btn-primario,
+    .btn-secundario {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 22px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        border-radius: 999px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        flex: 1;
+        min-width: 170px;
+    }
+
+    .btn-primario {
+        background-color: var(--verde-bosque);
+        color: #ffffff;
+        border: 2px solid var(--verde-bosque);
+    }
+
+    .btn-primario:hover {
+        background-color: var(--verde-medio);
+        border-color: var(--verde-medio);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(30, 58, 41, 0.2);
+    }
+
+    .btn-secundario {
+        background-color: transparent;
+        color: var(--verde-bosque);
+        border: 2px solid rgba(30, 58, 41, 0.22);
+    }
+
+    .btn-secundario:hover {
+        border-color: var(--verde-bosque);
+        background-color: var(--fondo-crema);
+    }
+
+    .btn-secundario.copiado {
+        border-color: var(--verde-medio);
+        background-color: rgba(47, 87, 63, 0.1);
+        color: var(--verde-bosque);
+    }
+
+    /* Mapa */
+    .marco-mapa {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(30, 58, 41, 0.1);
+        box-shadow: 0 12px 32px rgba(30, 58, 41, 0.08);
+        min-height: 380px;
+        background-color: #e4e9e5;
+    }
+
+    .marco-mapa iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 380px;
+        border: 0;
+    }
+</style>

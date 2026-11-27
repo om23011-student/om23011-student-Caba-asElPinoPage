@@ -1,0 +1,303 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+import Header from '../layouts/Header.astro';
+import Galeria from '../components/Galeria.astro';
+import Videos from '../components/Videos.astro'; // Sección de videos (Supabase)
+import Ubicacion from '../components/Ubicacion.astro';
+import RedesContacto from '../components/RedesContacto.astro';
+import Experiencia from '../components/Experiencias.astro';
+
+const mensajeWhatsApp = encodeURIComponent(
+    'Hola, me gustaría consultar disponibilidad y tarifas en Cabañas Alpinas El Limo.'
+);
+const enlaceWhatsApp = `https://wa.me/50375683400?text=${mensajeWhatsApp}`;
+---
+
+<Layout>
+    <!-- Encabezado y Portada -->
+    <Header />
+
+    <!-- Contenido Principal -->
+    <main id="contenido-principal">
+        <div class="seccion-animada">
+            <Galeria />
+        </div>
+
+        <!-- Recorrido en video: destacado + carrusel de reels -->
+        <div class="seccion-animada">
+            <Videos />
+        </div>
+
+		<div class="seccion-animada">
+			<Experiencia />
+		</div>
+
+        <div class="seccion-animada">
+            <Ubicacion />
+        </div>
+
+        <div class="seccion-animada">
+            <RedesContacto />
+        </div>
+    </main>
+
+    <!-- Footer Alpino -->
+    <footer class="footer-alpino">
+        <div class="footer-contenedor">
+            <div class="footer-marca">
+                <span class="footer-titulo">Cabañas Alpinas El Limo</span>
+                <p>Cantón El Limo, Metapán · Reserva de la Biosfera Trifinio Fraternidad</p>
+                <p>FRANCISCO MANUEL CALDERON SANDOVAL (CS23038)</p>
+                <p>NELSON ADALID ORANTES MENDOZA (OM23011)</p>
+                <p>JEFFRY UZIEL AGUILAR MORALES (AM23014)</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Navegación pie de página">
+                <a href="#inicio">Inicio</a>
+                <a href="#galeria">Galería</a>
+                <a href="#videos">Videos</a>
+                <a href="#experiencias">Experiencias</a>
+                <a href="#ubicacion">Ubicación</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+
+        <div class="footer-base">
+            <p>© 2026 Cabañas Alpinas El Limo · Santa Ana Norte, El Salvador.</p>
+        </div>
+    </footer>
+
+    <!-- Acciones Flotantes (WhatsApp + Subir) -->
+    <div class="flotantes-contenedor" id="flotantes-contenedor">
+        <button
+            type="button"
+            class="btn-flotante btn-subir"
+            id="btn-subir-arriba"
+            aria-label="Volver al inicio"
+            title="Volver arriba"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+
+        <a
+            href={enlaceWhatsApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-flotante btn-wsp-flotante"
+            aria-label="Reservar por WhatsApp"
+            title="Escríbenos por WhatsApp"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+            <span class="texto-wsp">Reservar</span>
+        </a>
+    </div>
+</Layout>
+
+<script>
+    function iniciarEfectosGlobales() {
+        // 1. Revelar secciones suavemente al hacer scroll
+        const bloques = document.querySelectorAll('.seccion-animada');
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.08 }
+        );
+
+        bloques.forEach((bloque) => observer.observe(bloque));
+
+        // 2. Mostrar/ocultar botones flotantes después del Hero
+        const flotantes = document.getElementById('flotantes-contenedor');
+        const btnSubir = document.getElementById('btn-subir-arriba');
+
+        const controlarFlotantes = () => {
+            if (!flotantes) return;
+            if (window.scrollY > 450) {
+                flotantes.classList.add('activo');
+            } else {
+                flotantes.classList.remove('activo');
+            }
+        };
+
+        window.addEventListener('scroll', controlarFlotantes, { passive: true });
+        controlarFlotantes();
+
+        btnSubir?.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    iniciarEfectosGlobales();
+</script>
+
+<style is:global>
+    /* Comportamiento global suave y selección personalizada */
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 72px;
+    }
+
+    body {
+        margin: 0;
+        background-color: #ffffff;
+        color: #1f2922;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+
+    ::selection {
+        background-color: #1e3a29;
+        color: #ebd0ae;
+    }
+</style>
+
+<style>
+    /* Animación de entrada por sección */
+    .seccion-animada {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seccion-animada.visible {
+        opacity: 1;
+        /* "none" (no translateY(0)): un transform activo convierte este div en
+           contenedor de los elementos position:fixed (p. ej. el lightbox de fotos)
+           y los encierra dentro de la sección en lugar de cubrir la pantalla. */
+        transform: none;
+    }
+
+    /* Footer */
+    .footer-alpino {
+        background-color: #15291d;
+        color: rgba(255, 255, 255, 0.85);
+        padding: 48px 20px 28px;
+        border-top: 3px solid #b8834a;
+    }
+
+    .footer-contenedor {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        padding-bottom: 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-titulo {
+        display: block;
+        font-family: var(--fuente-titulos);
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 6px;
+    }
+
+    .footer-marca p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+    }
+
+    .footer-nav a {
+        color: rgba(255, 255, 255, 0.82);
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 600;
+        transition: color 0.2s ease;
+    }
+
+    .footer-nav a:hover {
+        color: #ebd0ae;
+    }
+
+    .footer-base {
+        max-width: 1180px;
+        margin: 20px auto 0;
+        text-align: center;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+    .footer-base p {
+        margin: 0;
+    }
+
+    /* Botones Flotantes */
+    .flotantes-contenedor {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 900;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        opacity: 0;
+        transform: translateY(16px);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .flotantes-contenedor.activo {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .btn-flotante {
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 26px rgba(15, 31, 22, 0.28);
+        transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-subir {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: #ffffff;
+        color: #1e3a29;
+        border: 1px solid rgba(30, 58, 41, 0.14);
+    }
+
+    .btn-subir:hover {
+        background-color: #f4f1ea;
+        transform: translateY(-3px);
+    }
+
+    .btn-wsp-flotante {
+        gap: 8px;
+        background-color: #1e8e4e;
+        color: #ffffff;
+        padding: 13px 20px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.92rem;
+    }
+
+    .btn-wsp-flotante:hover {
+        background-color: #187540;
+        transform: translateY(-3px);
+    }
+</style>

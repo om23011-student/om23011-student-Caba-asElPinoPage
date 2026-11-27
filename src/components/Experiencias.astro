@@ -1,0 +1,510 @@
+---
+import FondoAnimado from './FondoAnimado.astro'; // Fondo decorativo animado
+const telefonoWhatsApp = '50375683400';
+
+const crearEnlaceWsp = (mensaje: string) =>
+    `https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+const actividades = [
+    {
+        etiqueta: 'Expedición · 2 días (ascenso de 7 h)',
+        titulo: 'Caminata al Bosque Nebuloso',
+        descripcion:
+            'Explora un ecosistema mágico envuelto en neblina, hogar de flora y fauna endémica. Durante esta ruta opcional de dos días descubrirás la biodiversidad única del corredor biológico que conecta El Salvador, Guatemala y Honduras dentro de la Reserva de la Biosfera Trifinio Fraternidad.',
+        cta: 'Consultar ruta y preparación',
+        enlace: crearEnlaceWsp(
+            'Hola, me gustaría recibir información sobre la Caminata al Bosque Nebuloso en El Limo.'
+        ),
+        icono: 'bosque',
+    },
+    {
+        etiqueta: 'Adrenalina & Agua',
+        titulo: 'Rapel en Cascadas',
+        descripcion:
+            'Desciende imponentes paredes de roca natural rodeadas de vegetación y siente la adrenalina pura mientras te acercas a la caída del agua. Una experiencia guiada ideal para conectar con la fuerza de la naturaleza.',
+        cta: 'Preguntar por esta opción',
+        enlace: crearEnlaceWsp(
+            'Hola, quisiera información y disponibilidad para hacer Rapel en Cabañas Alpinas El Limo.'
+        ),
+        icono: 'rapel',
+    },
+    {
+        etiqueta: 'Historia · +150 millones de años',
+        titulo: 'Visita al Museo Geológico',
+        descripcion:
+            'Explora la riqueza prehistórica de Metapán en el museo del Parque Geoturístico El Limo. Admira fósiles del Cretácico Superior de cuando reptiles gigantes y criaturas marinas dominaban la tierra; un proyecto nacido tras un viaje a Israel que inspiró a sus propietarios a rescatar los tesoros fósiles de su propia tierra.',
+        cta: 'Programar esta aventura',
+        enlace: crearEnlaceWsp(
+            'Hola, me gustaría programar una visita al Museo Geológico del Parque Geoturístico El Limo.'
+        ),
+        icono: 'museo',
+    },
+];
+---
+
+<section class="experiencias-wrapper" id="experiencias">
+    <!-- Fondo decorativo animado (símbolos de naturaleza en loop) -->
+    <FondoAnimado escena="cabanas" />
+
+    <div class="experiencias-contenedor">
+        <!-- Encabezado Editorial -->
+        <header class="encabezado-seccion">
+            <span class="etiqueta-superior">Estadía & Aventura</span>
+            <h2>Tu refugio en la montaña</h2>
+            <div class="separador-alpino" aria-hidden="true"></div>
+            <p class="subtitulo">
+                Descanso acogedor entre pinos y actividades diseñadas para reconectar con la naturaleza a tu propio ritmo.
+            </p>
+        </header>
+
+        <!-- Bloque 1: Ficha Destacada de la Cabaña -->
+        <article class="tarjeta-cabana">
+            <div class="cabana-contenido">
+                <div class="cabana-badges">
+                    <span class="badge-cabana">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Capacidad hasta 5 adultos
+                    </span>
+                    <span class="badge-cabana">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                        Acceso sedán y microbús
+                    </span>
+                </div>
+
+                <h3>Encanto alpino con comodidades modernas</h3>
+                <p>
+                    Nuestra cabaña combina la calidez de la arquitectura alpina con todas las comodidades modernas para que solo te dediques a descansar. Con <strong>capacidad para 5 adultos</strong>, es el espacio ideal para familias o pequeños grupos de amigos que desean desconectarse de la rutina y dejarse llevar por la serenidad del paisaje.
+                </p>
+                <p>
+                    Gracias a su ubicación estratégica, permite un <strong>fácil acceso tanto para vehículos sedán como microbuses</strong>, haciéndola conveniente y segura para cualquier tipo de viajero.
+                </p>
+            </div>
+
+            <div class="cabana-lateral">
+                <div class="dato-destacado">
+                    <span class="numero-grande">5</span>
+                    <span class="texto-dato">Adultos de capacidad máxima</span>
+                </div>
+                <ul class="lista-amenidades">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Ambiente privado y rodeado de bosque
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Ideal para familias y escapadas entre amigos
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Ingreso cómodo sin necesidad de 4x4
+                    </li>
+                </ul>
+                <a
+                    href={crearEnlaceWsp(
+                        'Hola, me gustaría consultar tarifas y disponibilidad para hospedarnos en la cabaña (hasta 5 adultos).'
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-cabana"
+                >
+                    Consultar disponibilidad
+                </a>
+            </div>
+        </article>
+
+        <!-- Bloque 2: Servicios Especiales y Actividades Opcionales -->
+        <div class="bloque-servicios">
+            <div class="servicios-intro">
+                <span class="etiqueta-secundaria">Servicios Especiales</span>
+                <h3>Actividades opcionales para explorar El Limo</h3>
+                <p>
+                    Diseñadas para todos los gustos: desde caminatas por bosques nebulosos y observación de fauna local hasta emocionantes descensos en cascadas y recorridos prehistóricos. <strong>Pregunta por las opciones disponibles para tu visita.</strong>
+                </p>
+            </div>
+
+            <div class="grid-actividades">
+                {
+                    actividades.map((act) => (
+                        <article class="tarjeta-actividad">
+                            <div class="actividad-top">
+                                <div class="icono-actividad">
+                                    {act.icono === 'bosque' && (
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg>
+                                    )}
+                                    {act.icono === 'rapel' && (
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg>
+                                    )}
+                                    {act.icono === 'museo' && (
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                                    )}
+                                </div>
+                                <span class="badge-actividad">{act.etiqueta}</span>
+                            </div>
+
+                            <h4>{act.titulo}</h4>
+                            <p>{act.descripcion}</p>
+
+                            <a
+                                href={act.enlace}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="link-actividad"
+                            >
+                                <span>{act.cta}</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </article>
+                    ))
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .experiencias-wrapper {
+        position: relative; /* referencia para el fondo animado */
+        --verde-bosque: #1e3a29;
+        --verde-medio: #2f573f;
+        --acento-madera: #b8834a;
+        --fondo-crema: #f7f8f5;
+        --texto-principal: #1f2922;
+        --texto-suave: #5a665e;
+
+        background-color: #ffffff;
+        padding: 85px 20px;
+        border-top: 1px solid rgba(30, 58, 41, 0.07);
+    }
+
+    .experiencias-contenedor {
+        position: relative; /* el contenido queda sobre el fondo animado */
+        max-width: 1180px;
+        margin: 0 auto;
+    }
+
+    /* Encabezado */
+    .encabezado-seccion {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 48px;
+    }
+
+    .etiqueta-superior {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--acento-madera);
+        background: rgba(184, 131, 74, 0.12);
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+    }
+
+    h2 {
+        font-size: clamp(2rem, 3.5vw, 2.6rem);
+        color: var(--verde-bosque);
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+
+    .separador-alpino {
+        width: 56px;
+        height: 3px;
+        background: var(--acento-madera);
+        margin: 16px auto;
+        border-radius: 2px;
+    }
+
+    .subtitulo {
+        color: var(--texto-suave);
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Tarjeta Principal de la Cabaña */
+    .tarjeta-cabana {
+        background: linear-gradient(135deg, #f7f8f5 0%, #f1ede4 100%);
+        border: 1px solid rgba(30, 58, 41, 0.1);
+        border-radius: 24px;
+        padding: 36px 28px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        box-shadow: 0 14px 36px rgba(30, 58, 41, 0.06);
+        margin-bottom: 72px;
+    }
+
+    @media (min-width: 920px) {
+        .tarjeta-cabana {
+            grid-template-columns: 1.45fr 1fr;
+            padding: 44px;
+            align-items: center;
+        }
+    }
+
+    .cabana-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .badge-cabana {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background-color: #ffffff;
+        color: var(--verde-bosque);
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(30, 58, 41, 0.1);
+    }
+
+    .badge-cabana svg {
+        color: var(--acento-madera);
+    }
+
+    .cabana-contenido h3 {
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        color: var(--verde-bosque);
+        font-weight: 800;
+        margin: 0 0 16px;
+        line-height: 1.25;
+    }
+
+    .cabana-contenido p {
+        color: var(--texto-principal);
+        font-size: 1.02rem;
+        line-height: 1.7;
+        margin: 0 0 14px;
+    }
+
+    .cabana-contenido p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Caja Lateral de Capacidad y CTA */
+    .cabana-lateral {
+        background-color: var(--verde-bosque);
+        color: #ffffff;
+        border-radius: 20px;
+        padding: 30px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        box-shadow: 0 14px 30px rgba(30, 58, 41, 0.22);
+    }
+
+    .dato-destacado {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .numero-grande {
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1;
+        color: #ebd0ae;
+        background: rgba(255, 255, 255, 0.1);
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+    }
+
+    .texto-dato {
+        font-size: 1.05rem;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+
+    .lista-amenidades {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .lista-amenidades li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.94rem;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .lista-amenidades svg {
+        color: #7ee2a8;
+        flex-shrink: 0;
+    }
+
+    .btn-cabana {
+        display: block;
+        text-align: center;
+        background-color: var(--acento-madera);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.96rem;
+        padding: 14px 20px;
+        border-radius: 999px;
+        margin-top: 4px;
+        transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-cabana:hover {
+        background-color: #ce965a;
+        transform: translateY(-2px);
+    }
+
+    /* Bloque de Servicios Especiales */
+    .servicios-intro {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 40px;
+    }
+
+    .etiqueta-secundaria {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--verde-medio);
+        margin-bottom: 8px;
+    }
+
+    .servicios-intro h3 {
+        font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+        color: var(--verde-bosque);
+        font-weight: 800;
+        margin: 0 0 14px;
+    }
+
+    .servicios-intro p {
+        color: var(--texto-suave);
+        font-size: 1.02rem;
+        line-height: 1.65;
+        margin: 0;
+    }
+
+    /* Grid de 3 Actividades */
+    .grid-actividades {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+        .grid-actividades {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+    }
+
+    .tarjeta-actividad {
+        background-color: #ffffff;
+        border: 1px solid rgba(30, 58, 41, 0.1);
+        border-radius: 20px;
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 10px 28px rgba(30, 58, 41, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .tarjeta-actividad:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 38px rgba(30, 58, 41, 0.11);
+        border-color: rgba(184, 131, 74, 0.45);
+    }
+
+    .actividad-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .icono-actividad {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background-color: var(--fondo-crema);
+        color: var(--verde-bosque);
+        display: grid;
+        place-items: center;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .tarjeta-actividad:hover .icono-actividad {
+        background-color: var(--verde-bosque);
+        color: #ebd0ae;
+    }
+
+    .badge-actividad {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--acento-madera);
+        background-color: rgba(184, 131, 74, 0.11);
+        padding: 5px 11px;
+        border-radius: 999px;
+    }
+
+    .tarjeta-actividad h4 {
+        font-size: 1.28rem;
+        font-weight: 800;
+        color: var(--verde-bosque);
+        margin: 0 0 12px;
+        line-height: 1.3;
+    }
+
+    .tarjeta-actividad p {
+        color: var(--texto-suave);
+        font-size: 0.96rem;
+        line-height: 1.65;
+        margin: 0 0 24px;
+        flex-grow: 1;
+    }
+
+    .link-actividad {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--verde-bosque);
+        font-weight: 700;
+        font-size: 0.94rem;
+        text-decoration: none;
+        padding-top: 14px;
+        border-top: 1px solid rgba(30, 58, 41, 0.08);
+        transition: color 0.2s ease;
+    }
+
+    .link-actividad:hover {
+        color: var(--acento-madera);
+    }
+
+    .link-actividad svg {
+        transition: transform 0.25s ease;
+    }
+
+    .link-actividad:hover svg {
+        transform: translateX(4px);
+    }
+</style>

@@ -1,0 +1,440 @@
+---
+import { Image } from 'astro:assets';
+import FondoAnimado from './FondoAnimado.astro'; // Fondo decorativo animado
+
+// ---------- IMÁGENES ----------
+const archivosImagen = import.meta.glob<{ default: ImageMetadata }>(
+    '../assets/alpino/*.{jpg,JPG,jpeg,png,webp}',
+    { eager: true }
+);
+
+const todasLasImagenes = Object.values(archivosImagen).map((archivo) => archivo.default);
+
+// Curaduría: 7 fotos iniciales para un grid limpio (1 grande + 6 medianas)
+// y un tope máximo de 15 para no saturar la página
+const FOTOS_INICIALES = 7;
+const MAX_FOTOS = 15;
+const imagenes = todasLasImagenes.slice(0, MAX_FOTOS);
+const hayMasFotos = imagenes.length > FOTOS_INICIALES;
+---
+
+<section class="galeria-wrapper" id="galeria">
+    <!-- Fondo decorativo animado (símbolos de naturaleza en loop) -->
+    <FondoAnimado escena="bosque" />
+
+    <div class="galeria-contenedor">
+        <!-- Encabezado Editorial -->
+        <header class="encabezado-seccion">
+            <span class="etiqueta-superior">Naturaleza & Descanso</span>
+            <h2>Galería del Refugio</h2>
+            <div class="separador-alpino" aria-hidden="true"></div>
+            <p class="subtitulo">
+                Respira aire puro entre pinos y neblina. Explora los rincones de <strong>Cabañas Alpinas El Limo</strong>.
+            </p>
+        </header>
+
+        <!-- Cuadrícula Bento de Fotos -->
+        <div class="grid-fotos" id="grid-fotos">
+            {
+                imagenes.map((imagen, indice) => (
+                    <button
+                        type="button"
+                        class={`item-foto ${indice === 0 ? 'destacada' : ''} ${indice >= FOTOS_INICIALES ? 'foto-extra oculta' : ''}`}
+                        data-index={indice}
+                        aria-label={`Ampliar fotografía ${indice + 1} de Cabañas Alpinas El Limo`}
+                    >
+                        <Image
+                            src={imagen}
+                            alt={`Vista de Cabañas Alpinas El Limo - Foto ${indice + 1}`}
+                            width={indice === 0 ? 1000 : 650}
+                            loading={indice < 4 ? 'eager' : 'lazy'}
+                            class="foto"
+                        />
+                        <div class="overlay-foto">
+                            <span class="icono-zoom">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                                Ver detalle
+                            </span>
+                        </div>
+                    </button>
+                ))
+            }
+        </div>
+
+        <!-- Botón para mostrar/ocultar fotos extra sin recargar -->
+        {
+            hayMasFotos && (
+                <div class="acciones-galeria">
+                    <button type="button" id="btn-toggle-fotos" class="btn-alpino">
+                        <span id="texto-btn-fotos">Explorar más rincones (+{imagenes.length - FOTOS_INICIALES} fotos)</span>
+                    </button>
+                </div>
+            )
+        }
+
+        <!-- Nota: los videos ahora viven en su propia sección (src/components/Videos.astro) -->
+    </div>
+
+    <!-- Lightbox Modal para ver fotos en pantalla completa -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button type="button" class="lb-cerrar" id="lb-cerrar" aria-label="Cerrar visor">&times;</button>
+        <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Foto anterior">&#10094;</button>
+        
+        <div class="lb-contenido">
+            <img id="lb-img" src="" alt="Vista ampliada" />
+            <p class="lb-contador" id="lb-contador"></p>
+        </div>
+
+        <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Siguiente foto">&#10095;</button>
+    </div>
+</section>
+
+<script>
+    function iniciarGaleria() {
+        const botonesFoto = Array.from(document.querySelectorAll('.item-foto')) as HTMLButtonElement[];
+        const btnToggle = document.getElementById('btn-toggle-fotos');
+        const textoBtn = document.getElementById('texto-btn-fotos');
+        const fotosExtra = document.querySelectorAll('.foto-extra');
+
+        // 1. Toggle de ver más / ver menos fotos
+        let expandido = false;
+        const cantidadExtra = fotosExtra.length;
+
+        btnToggle?.addEventListener('click', () => {
+            expandido = !expandido;
+            fotosExtra.forEach((el) => el.classList.toggle('oculta', !expandido));
+            if (textoBtn) {
+                textoBtn.textContent = expandido
+                    ? 'Mostrar menos fotos'
+                    : `Explorar más rincones (+${cantidadExtra} fotos)`;
+            }
+        });
+
+        // 2. Lógica del Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img') as HTMLImageElement | null;
+        const lbContador = document.getElementById('lb-contador');
+        const btnCerrar = document.getElementById('lb-cerrar');
+        const btnPrev = document.getElementById('lb-prev');
+        const btnNext = document.getElementById('lb-next');
+
+        let indiceActual = 0;
+
+        const obtenerFotosVisibles = () =>
+            botonesFoto.filter((btn) => !btn.classList.contains('oculta'));
+
+        const mostrarImagen = (index: number) => {
+            const visibles = obtenerFotosVisibles();
+            if (!visibles.length || !lbImg) return;
+
+            indiceActual = (index + visibles.length) % visibles.length;
+            const imgElement = visibles[indiceActual].querySelector('img');
+            if (imgElement) {
+                lbImg.src = imgElement.currentSrc || imgElement.src;
+                lbImg.alt = imgElement.alt;
+            }
+            if (lbContador) {
+                lbContador.textContent = `${indiceActual + 1} / ${visibles.length}`;
+            }
+        };
+
+        const abrirLightbox = (btnClickeado: HTMLButtonElement) => {
+            const visibles = obtenerFotosVisibles();
+            const pos = visibles.indexOf(btnClickeado);
+            mostrarImagen(pos >= 0 ? pos : 0);
+            lightbox?.classList.add('activo');
+            lightbox?.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const cerrarLightbox = () => {
+            lightbox?.classList.remove('activo');
+            lightbox?.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        };
+
+        botonesFoto.forEach((btn) => {
+            btn.addEventListener('click', () => abrirLightbox(btn));
+        });
+
+        btnCerrar?.addEventListener('click', cerrarLightbox);
+        btnPrev?.addEventListener('click', () => mostrarImagen(indiceActual - 1));
+        btnNext?.addEventListener('click', () => mostrarImagen(indiceActual + 1));
+
+        lightbox?.addEventListener('click', (e) => {
+            if (e.target === lightbox) cerrarLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox?.classList.contains('activo')) return;
+            if (e.key === 'Escape') cerrarLightbox();
+            if (e.key === 'ArrowLeft') mostrarImagen(indiceActual - 1);
+            if (e.key === 'ArrowRight') mostrarImagen(indiceActual + 1);
+        });
+    }
+
+    iniciarGaleria();
+</script>
+
+<style>
+    /* Variables de identidad alpina */
+    .galeria-wrapper {
+        position: relative; /* referencia para el fondo animado */
+        --verde-bosque: #1e3a29;
+        --verde-medio: #2f573f;
+        --acento-madera: #b8834a;
+        --fondo-crema: #f7f8f5;
+        --texto-principal: #1f2922;
+        --texto-suave: #5a665e;
+
+        background: linear-gradient(180deg, #ffffff 0%, var(--fondo-crema) 100%);
+        padding: 80px 20px;
+    }
+
+    .galeria-contenedor {
+        position: relative; /* el contenido queda sobre el fondo animado */
+        max-width: 1180px;
+        margin: 0 auto;
+    }
+
+    /* Encabezados */
+    .encabezado-seccion {
+        text-align: center;
+        max-width: 650px;
+        margin: 0 auto 44px;
+    }
+
+    .etiqueta-superior {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--acento-madera);
+        background: rgba(184, 131, 74, 0.12);
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+    }
+
+    h2 {
+        font-size: clamp(2rem, 3.5vw, 2.6rem);
+        color: var(--verde-bosque);
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+
+    .separador-alpino {
+        width: 56px;
+        height: 3px;
+        background: var(--acento-madera);
+        margin: 16px auto;
+        border-radius: 2px;
+    }
+
+    .subtitulo {
+        color: var(--texto-suave);
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Grid Bento de Fotografías */
+    .grid-fotos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+        .grid-fotos {
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 230px;
+            gap: 18px;
+        }
+
+        /* Primera foto protagonista (2x2) */
+        .item-foto.destacada {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+    }
+
+    .item-foto {
+        position: relative;
+        border: none;
+        padding: 0;
+        margin: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        cursor: pointer;
+        background-color: #e4e9e5;
+        box-shadow: 0 6px 20px rgba(30, 58, 41, 0.08);
+        aspect-ratio: 4 / 3;
+    }
+
+    @media (min-width: 900px) {
+        .item-foto {
+            aspect-ratio: auto;
+            height: 100%;
+        }
+    }
+
+    .item-foto.oculta {
+        display: none;
+    }
+
+    .foto {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .overlay-foto {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba(20, 38, 27, 0.65) 0%,
+            rgba(20, 38, 27, 0.05) 55%,
+            transparent 100%
+        );
+        opacity: 0;
+        display: flex;
+        align-items: flex-end;
+        padding: 16px;
+        transition: opacity 0.3s ease;
+    }
+
+    .icono-zoom {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(6px);
+        padding: 6px 12px;
+        border-radius: 999px;
+        transform: translateY(8px);
+        transition: transform 0.3s ease;
+    }
+
+    .item-foto:hover .foto {
+        transform: scale(1.06);
+    }
+
+    .item-foto:hover .overlay-foto {
+        opacity: 1;
+    }
+
+    .item-foto:hover .icono-zoom {
+        transform: translateY(0);
+    }
+
+    /* Botón Ver Más */
+    .acciones-galeria {
+        text-align: center;
+        margin-top: 32px;
+    }
+
+    .btn-alpino {
+        background-color: transparent;
+        color: var(--verde-bosque);
+        border: 2px solid var(--verde-bosque);
+        padding: 12px 26px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    .btn-alpino:hover {
+        background-color: var(--verde-bosque);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(30, 58, 41, 0.18);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(12, 22, 16, 0.92);
+        backdrop-filter: blur(8px);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        padding: 20px;
+    }
+
+    .lightbox.activo {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .lb-contenido {
+        max-width: 90vw;
+        max-height: 85vh;
+        text-align: center;
+    }
+
+    .lb-contenido img {
+        max-width: 100%;
+        max-height: 78vh;
+        border-radius: 12px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        object-fit: contain;
+    }
+
+    .lb-contador {
+        color: #d6dfd9;
+        font-size: 0.9rem;
+        margin-top: 12px;
+        letter-spacing: 0.08em;
+    }
+
+    .lb-cerrar,
+    .lb-nav {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 46px;
+        height: 46px;
+        font-size: 1.4rem;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: background 0.2s ease;
+    }
+
+    .lb-cerrar:hover,
+    .lb-nav:hover {
+        background: rgba(255, 255, 255, 0.26);
+    }
+
+    .lb-cerrar {
+        top: 20px;
+        right: 24px;
+        font-size: 1.8rem;
+    }
+
+    .lb-prev {
+        left: 20px;
+    }
+
+    .lb-next {
+        right: 20px;
+    }
+</style>

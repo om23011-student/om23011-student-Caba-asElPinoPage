@@ -1,0 +1,485 @@
+---
+import FondoAnimado from './FondoAnimado.astro'; // Fondo decorativo animado
+const correo = 'geoparquelimo@gmail.com';
+const telefono = '+503 7568-3400';
+const telefonoLimpio = '+50375683400';
+const horario = 'Todos los días de 7:00 a.m. a 7:00 p.m.';
+
+const mensajeWhatsApp = encodeURIComponent(
+    'Hola, me gustaría consultar disponibilidad y tarifas en Cabañas Alpinas El Limo.'
+);
+
+const redes = [
+    {
+        nombre: 'WhatsApp',
+        usuario: telefono,
+        detalle: 'Reservas y consultas rápidas',
+        enlace: `https://wa.me/50375683400?text=${mensajeWhatsApp}`,
+        clase: 'whatsapp',
+        destacada: true,
+    },
+    {
+        nombre: 'Instagram',
+        usuario: '@geoparquelimo',
+        detalle: 'Postales y clima en vivo',
+        enlace: 'https://www.instagram.com/geoparquelimo/',
+        clase: 'instagram',
+        destacada: false,
+    },
+    {
+        nombre: 'Facebook',
+        usuario: 'cascada.limo',
+        detalle: 'Novedades y comunidad',
+        enlace: 'https://www.facebook.com/cascada.limo/',
+        clase: 'facebook',
+        destacada: false,
+    },
+];
+---
+
+<section class="contacto-wrapper" id="contacto">
+    <!-- Fondo decorativo animado (símbolos de naturaleza en loop) -->
+    <FondoAnimado escena="contacto" />
+
+    <div class="contacto-contenedor">
+        <!-- Encabezado Editorial -->
+        <header class="encabezado-seccion">
+            <span class="etiqueta-superior">Reservas & Atención</span>
+            <h2>Contáctanos</h2>
+            <div class="separador-alpino" aria-hidden="true"></div>
+            <p class="subtitulo">
+                ¿Listo para desconectarte entre pinos y neblina? Escríbenos directamente para reservar tu estadía o síguenos en nuestras redes.
+            </p>
+        </header>
+
+        <!-- Tarjetas de Redes Sociales y Reserva -->
+        <div class="grid-redes">
+            {
+                redes.map((red) => (
+                    <a
+                        href={red.enlace}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class={`tarjeta-red ${red.clase} ${red.destacada ? 'destacada' : ''}`}
+                    >
+                        <div class="red-top">
+                            <div class="icono-red">
+                                {red.clase === 'whatsapp' && (
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+                                )}
+                                {red.clase === 'instagram' && (
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                )}
+                                {red.clase === 'facebook' && (
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                                )}
+                            </div>
+
+                            <span class="flecha-externa" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+
+                        <div class="red-cuerpo">
+                            {red.destacada && <span class="pill-recomendado">Canal directo</span>}
+                            <h3>{red.nombre}</h3>
+                            <p class="red-usuario">{red.usuario}</p>
+                            <span class="red-detalle">{red.detalle}</span>
+                        </div>
+                    </a>
+                ))
+            }
+        </div>
+
+        <!-- Panel de Datos Directos -->
+        <div class="panel-datos">
+            <!-- Teléfono -->
+            <div class="dato-item">
+                <div class="dato-icono">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="dato-info">
+                    <span class="dato-etiqueta">Teléfono</span>
+                    <div class="dato-valor-fila">
+                        <a href={`tel:${telefonoLimpio}`}>{telefono}</a>
+                        <button
+                            type="button"
+                            class="btn-mini-copiar"
+                            data-copiar={telefono}
+                            aria-label="Copiar número de teléfono"
+                            title="Copiar teléfono"
+                        >
+                            Copiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Correo -->
+            <div class="dato-item">
+                <div class="dato-icono">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div class="dato-info">
+                    <span class="dato-etiqueta">Correo electrónico</span>
+                    <div class="dato-valor-fila">
+                        <a href={`mailto:${correo}`}>{correo}</a>
+                        <button
+                            type="button"
+                            class="btn-mini-copiar"
+                            data-copiar={correo}
+                            aria-label="Copiar correo electrónico"
+                            title="Copiar correo"
+                        >
+                            Copiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horario -->
+            <div class="dato-item">
+                <div class="dato-icono">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="dato-info">
+                    <span class="dato-etiqueta">Horario de atención</span>
+                    <p class="dato-texto">{horario}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const botonesCopiar = document.querySelectorAll('.btn-mini-copiar');
+
+    botonesCopiar.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const valor = btn.getAttribute('data-copiar') || '';
+            try {
+                await navigator.clipboard.writeText(valor);
+                const textoOriginal = btn.textContent;
+                btn.textContent = '¡Listo!';
+                btn.classList.add('copiado');
+                setTimeout(() => {
+                    btn.textContent = textoOriginal;
+                    btn.classList.remove('copiado');
+                }, 2000);
+            } catch {
+                window.prompt('Copia el dato:', valor);
+            }
+        });
+    });
+</script>
+
+<style>
+    .contacto-wrapper {
+        position: relative; /* referencia para el fondo animado */
+        --verde-bosque: #1e3a29;
+        --verde-medio: #2f573f;
+        --acento-madera: #b8834a;
+        --fondo-crema: #f7f8f5;
+        --texto-principal: #1f2922;
+        --texto-suave: #5a665e;
+
+        background: linear-gradient(180deg, #ffffff 0%, #f4f1ea 100%);
+        padding: 80px 20px 90px;
+        border-top: 1px solid rgba(30, 58, 41, 0.07);
+    }
+
+    .contacto-contenedor {
+        position: relative; /* el contenido queda sobre el fondo animado */
+        max-width: 1180px;
+        margin: 0 auto;
+    }
+
+    /* Encabezado */
+    .encabezado-seccion {
+        text-align: center;
+        max-width: 650px;
+        margin: 0 auto 48px;
+    }
+
+    .etiqueta-superior {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--acento-madera);
+        background: rgba(184, 131, 74, 0.12);
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+    }
+
+    h2 {
+        font-size: clamp(2rem, 3.5vw, 2.6rem);
+        color: var(--verde-bosque);
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+
+    .separador-alpino {
+        width: 56px;
+        height: 3px;
+        background: var(--acento-madera);
+        margin: 16px auto;
+        border-radius: 2px;
+    }
+
+    .subtitulo {
+        color: var(--texto-suave);
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Grid de Redes Sociales */
+    .grid-redes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 22px;
+        margin-bottom: 32px;
+    }
+
+    .tarjeta-red {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background-color: #ffffff;
+        border: 1px solid rgba(30, 58, 41, 0.1);
+        border-radius: 20px;
+        padding: 26px 24px;
+        text-decoration: none;
+        box-shadow: 0 10px 28px rgba(30, 58, 41, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .tarjeta-red:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 36px rgba(30, 58, 41, 0.11);
+    }
+
+    /* Tarjeta WhatsApp ligeramente destacada en verde bosque */
+    .tarjeta-red.destacada {
+        background: linear-gradient(145deg, #1e3a29 0%, #284b36 100%);
+        border-color: var(--verde-bosque);
+        color: #ffffff;
+    }
+
+    .red-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+    }
+
+    .icono-red {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .tarjeta-red.whatsapp .icono-red {
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #7ee2a8;
+    }
+
+    .tarjeta-red.instagram .icono-red {
+        background-color: rgba(193, 53, 132, 0.1);
+        color: #c13584;
+    }
+
+    .tarjeta-red.instagram:hover {
+        border-color: rgba(193, 53, 132, 0.45);
+    }
+
+    .tarjeta-red.facebook .icono-red {
+        background-color: rgba(24, 119, 242, 0.1);
+        color: #1877f2;
+    }
+
+    .tarjeta-red.facebook:hover {
+        border-color: rgba(24, 119, 242, 0.45);
+    }
+
+    .flecha-externa {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--texto-suave);
+        background-color: var(--fondo-crema);
+        transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .tarjeta-red.destacada .flecha-externa {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+    }
+
+    .tarjeta-red:hover .flecha-externa {
+        transform: translate(2px, -2px);
+    }
+
+    .pill-recomendado {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #f3d3a8;
+        background-color: rgba(184, 131, 74, 0.25);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+    }
+
+    .red-cuerpo h3 {
+        margin: 0 0 4px;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--verde-bosque);
+    }
+
+    .tarjeta-red.destacada .red-cuerpo h3 {
+        color: #ffffff;
+    }
+
+    .red-usuario {
+        margin: 0 0 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--acento-madera);
+    }
+
+    .tarjeta-red.destacada .red-usuario {
+        color: #9be8ba;
+    }
+
+    .red-detalle {
+        font-size: 0.88rem;
+        color: var(--texto-suave);
+    }
+
+    .tarjeta-red.destacada .red-detalle {
+        color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Panel de Datos Directos */
+    .panel-datos {
+        background-color: #ffffff;
+        border-radius: 20px;
+        border: 1px solid rgba(30, 58, 41, 0.09);
+        box-shadow: 0 12px 32px rgba(30, 58, 41, 0.05);
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+        .panel-datos {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .dato-item:not(:last-child) {
+            border-right: 1px solid rgba(30, 58, 41, 0.1);
+            padding-right: 20px;
+        }
+    }
+
+    .dato-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .dato-icono {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background-color: var(--fondo-crema);
+        color: var(--verde-bosque);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+    }
+
+    .dato-info {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .dato-etiqueta {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--texto-suave);
+        margin-bottom: 4px;
+    }
+
+    .dato-valor-fila {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .dato-info a {
+        color: var(--verde-bosque);
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+        word-break: break-word;
+        transition: color 0.2s ease;
+    }
+
+    .dato-info a:hover {
+        color: var(--acento-madera);
+        text-decoration: underline;
+    }
+
+    .dato-texto {
+        margin: 0;
+        color: var(--texto-principal);
+        font-weight: 600;
+        font-size: 0.96rem;
+        line-height: 1.45;
+    }
+
+    .btn-mini-copiar {
+        background-color: var(--fondo-crema);
+        color: var(--verde-bosque);
+        border: 1px solid rgba(30, 58, 41, 0.16);
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-mini-copiar:hover {
+        background-color: var(--verde-bosque);
+        color: #ffffff;
+        border-color: var(--verde-bosque);
+    }
+
+    .btn-mini-copiar.copiado {
+        background-color: var(--verde-medio);
+        color: #ffffff;
+        border-color: var(--verde-medio);
+    }
+</style>

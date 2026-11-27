@@ -1,0 +1,257 @@
+---
+// ==================================================================
+// FondoAnimado.astro — Capa decorativa con símbolos animados en loop
+// ------------------------------------------------------------------
+// Pinos, cabañas alpinas, montañas, nubes, hojas y pájaros dibujados
+// con el mismo estilo de línea que los íconos del sitio, en la paleta
+// de la marca y con opacidad baja para no competir con el contenido.
+//
+// Uso (como PRIMER hijo de una sección con position: relative):
+//   <FondoAnimado escena="bosque" />
+//   <FondoAnimado escena="noche" variante="oscuro" />
+//
+// Props:
+//   escena:   'bosque' | 'cabanas' | 'noche' | 'contacto'
+//   variante: 'claro' (fondos blancos/crema) | 'oscuro' (fondos verdes)
+//
+// Rendimiento / accesibilidad:
+//   - Solo CSS (transform/opacity), sin JavaScript ni imágenes.
+//   - aria-hidden + pointer-events: none: no interfiere con nada.
+//   - Se detiene con "prefers-reduced-motion".
+//   - En móvil se ocultan los símbolos marcados como "amplio".
+// ==================================================================
+
+type Simbolo = 'pino' | 'cabana' | 'montana' | 'nube' | 'hoja' | 'pajaros' | 'casa' | 'cascada';
+type Animacion = 'flotar' | 'mecer' | 'derivar';
+
+interface Elemento {
+    s: Simbolo;      // símbolo
+    x: number;       // posición horizontal (%)
+    y: number;       // posición vertical (%)
+    t: number;       // tamaño (px)
+    a: Animacion;    // tipo de movimiento
+    dur: number;     // duración del ciclo (s)
+    del?: number;    // retraso (s) para desincronizar
+    c?: 1 | 2 | 3;   // tono de la paleta (1 verde, 2 madera, 3 verde medio)
+    amplio?: boolean;// true => se oculta en pantallas pequeñas
+}
+
+interface Props {
+    escena?: 'bosque' | 'cabanas' | 'noche' | 'contacto';
+    variante?: 'claro' | 'oscuro';
+}
+
+const { escena = 'bosque', variante = 'claro' } = Astro.props;
+
+// ---------- Trazos de cada símbolo (viewBox 0 0 24 24, estilo línea) ----------
+const trazos: Record<Simbolo, string[]> = {
+    pino: [
+        'm17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z',
+        'M12 22v-3',
+    ],
+    // Cabaña tipo "A" como las de El Limo
+    cabana: ['M2 21h20', 'M4 21 12 3l8 18', 'M8.4 13h7.2', 'M10.5 21v-4.5h3V21', 'M12 7.5v2'],
+    montana: ['m8 3 4 8 5-5 5 15H2L8 3z', 'M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19'],
+    nube: ['M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'],
+    hoja: [
+        'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z',
+        'M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12',
+    ],
+    pajaros: ['M2 9q2.5-2.5 5 0q2.5-2.5 5 0', 'M13 15q2-2 4 0q2-2 4 0'],
+    casa: [
+        'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8',
+        'M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+    ],
+    cascada: [
+        'M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1',
+        'M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1',
+        'M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1',
+    ],
+};
+
+// ---------- Escenas: símbolos ubicados sobre todo en los márgenes ----------
+const escenas: Record<NonNullable<Props['escena']>, Elemento[]> = {
+    // Galería: bosque, montañas y neblina
+    bosque: [
+        { s: 'pino', x: 3, y: 8, t: 58, a: 'mecer', dur: 7, c: 1 },
+        { s: 'nube', x: 12, y: 3, t: 70, a: 'derivar', dur: 16, del: -4, c: 3, amplio: true },
+        { s: 'montana', x: 90, y: 6, t: 64, a: 'flotar', dur: 11, c: 2 },
+        { s: 'pajaros', x: 78, y: 14, t: 42, a: 'derivar', dur: 12, del: -2, c: 1, amplio: true },
+        { s: 'pino', x: 95, y: 38, t: 46, a: 'mecer', dur: 8, del: -3, c: 3 },
+        { s: 'hoja', x: 2, y: 46, t: 34, a: 'flotar', dur: 9, del: -5, c: 2, amplio: true },
+        { s: 'pino', x: 6, y: 74, t: 52, a: 'mecer', dur: 9, del: -1, c: 1, amplio: true },
+        { s: 'nube', x: 86, y: 70, t: 64, a: 'derivar', dur: 18, del: -8, c: 3, amplio: true },
+        { s: 'pino', x: 93, y: 88, t: 60, a: 'mecer', dur: 7.5, del: -2, c: 1 },
+    ],
+    // Experiencias: cabañas, hospedaje y naturaleza
+    cabanas: [
+        { s: 'cabana', x: 4, y: 6, t: 62, a: 'flotar', dur: 10, c: 1 },
+        { s: 'pajaros', x: 16, y: 2, t: 40, a: 'derivar', dur: 13, del: -6, c: 2, amplio: true },
+        { s: 'pino', x: 92, y: 4, t: 56, a: 'mecer', dur: 8, c: 3 },
+        { s: 'hoja', x: 96, y: 30, t: 32, a: 'flotar', dur: 8, del: -2, c: 2, amplio: true },
+        { s: 'casa', x: 2, y: 42, t: 40, a: 'flotar', dur: 12, del: -4, c: 3, amplio: true },
+        { s: 'cascada', x: 91, y: 56, t: 48, a: 'derivar', dur: 10, del: -3, c: 1, amplio: true },
+        { s: 'pino', x: 5, y: 80, t: 54, a: 'mecer', dur: 7, del: -5, c: 1 },
+        { s: 'cabana', x: 94, y: 86, t: 58, a: 'flotar', dur: 11, del: -6, c: 2 },
+    ],
+    // Videos (fondo oscuro): silueta nocturna + luciérnagas
+    noche: [
+        { s: 'montana', x: 4, y: 5, t: 70, a: 'flotar', dur: 12, c: 2 },
+        { s: 'nube', x: 85, y: 4, t: 76, a: 'derivar', dur: 20, del: -7, c: 1, amplio: true },
+        { s: 'pino', x: 95, y: 30, t: 52, a: 'mecer', dur: 8, del: -2, c: 1 },
+        { s: 'pino', x: 2, y: 48, t: 48, a: 'mecer', dur: 9, del: -4, c: 2, amplio: true },
+        { s: 'cascada', x: 94, y: 62, t: 44, a: 'derivar', dur: 11, c: 1, amplio: true },
+        { s: 'cabana', x: 3, y: 86, t: 56, a: 'flotar', dur: 10, del: -3, c: 2 },
+        { s: 'pino', x: 92, y: 90, t: 60, a: 'mecer', dur: 7, del: -1, c: 1 },
+    ],
+    // Contacto: hogar, pájaros y follaje
+    contacto: [
+        { s: 'pajaros', x: 5, y: 8, t: 46, a: 'derivar', dur: 12, c: 1 },
+        { s: 'cabana', x: 92, y: 7, t: 58, a: 'flotar', dur: 10, del: -2, c: 2 },
+        { s: 'hoja', x: 3, y: 52, t: 36, a: 'flotar', dur: 9, del: -4, c: 3, amplio: true },
+        { s: 'nube', x: 88, y: 48, t: 62, a: 'derivar', dur: 17, del: -5, c: 3, amplio: true },
+        { s: 'pino', x: 6, y: 86, t: 54, a: 'mecer', dur: 8, del: -3, c: 1 },
+        { s: 'pino', x: 95, y: 84, t: 48, a: 'mecer', dur: 7, del: -1, c: 3 },
+    ],
+};
+
+const elementos = escenas[escena];
+
+// Luciérnagas: solo en la variante oscura (puntos de luz que titilan)
+const luciernagas =
+    variante === 'oscuro'
+        ? [
+              { x: 9, y: 22, d: 0 }, { x: 18, y: 62, d: -1.4 }, { x: 27, y: 35, d: -2.6 },
+              { x: 74, y: 18, d: -0.8 }, { x: 82, y: 52, d: -3.1 }, { x: 89, y: 76, d: -1.9 },
+              { x: 13, y: 92, d: -2.2 }, { x: 67, y: 94, d: -0.4 }, { x: 50, y: 8, d: -3.6 },
+          ]
+        : [];
+---
+
+<div class={`fondo-animado ${variante}`} aria-hidden="true">
+    {
+        elementos.map((el) => (
+            <span
+                class={`simbolo anim-${el.a} tono-${el.c ?? 1} ${el.amplio ? 'amplio' : ''}`}
+                style={`--x:${el.x}%;--y:${el.y}%;--t:${el.t}px;--dur:${el.dur}s;--del:${el.del ?? 0}s;`}
+            >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    {trazos[el.s].map((d) => <path d={d} />)}
+                </svg>
+            </span>
+        ))
+    }
+    {
+        luciernagas.map((l) => (
+            <span class="luciernaga" style={`--x:${l.x}%;--y:${l.y}%;--del:${l.d}s;`} />
+        ))
+    }
+</div>
+
+<style>
+    /* ---------- Capa contenedora ---------- */
+    .fondo-animado {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;      /* recorta sus propios símbolos, no la sección */
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* Tonos de la paleta (claro: sobre blanco/crema) */
+    .fondo-animado.claro .tono-1 { color: #1e3a29; opacity: 0.15; }
+    .fondo-animado.claro .tono-2 { color: #b8834a; opacity: 0.26; }
+    .fondo-animado.claro .tono-3 { color: #2f573f; opacity: 0.17; }
+
+    /* Tonos de la paleta (oscuro: sobre verde bosque) */
+    .fondo-animado.oscuro .tono-1 { color: #ebd0ae; opacity: 0.1; }
+    .fondo-animado.oscuro .tono-2 { color: #c99358; opacity: 0.16; }
+    .fondo-animado.oscuro .tono-3 { color: #9be8ba; opacity: 0.08; }
+
+    /* ---------- Símbolo ---------- */
+    .simbolo {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: var(--t);
+        height: var(--t);
+        translate: -50% 0;
+        animation-duration: var(--dur);
+        animation-delay: var(--del);
+        animation-iteration-count: infinite;
+        animation-timing-function: ease-in-out;
+        animation-direction: alternate;
+        will-change: transform;
+    }
+
+    .simbolo svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Flotar: sube y baja suavemente con un leve giro */
+    .anim-flotar { animation-name: flotar; }
+    @keyframes flotar {
+        from { transform: translateY(0) rotate(-3deg); }
+        to   { transform: translateY(-16px) rotate(3deg); }
+    }
+
+    /* Mecer: árboles que se balancean desde la base, como con brisa */
+    .anim-mecer {
+        animation-name: mecer;
+        transform-origin: 50% 100%;
+    }
+    @keyframes mecer {
+        from { transform: rotate(-4deg); }
+        to   { transform: rotate(4deg); }
+    }
+
+    /* Derivar: nubes, pájaros y agua que se desplazan de lado */
+    .anim-derivar { animation-name: derivar; }
+    @keyframes derivar {
+        from { transform: translateX(-22px) translateY(0); }
+        to   { transform: translateX(22px) translateY(-6px); }
+    }
+
+    /* ---------- Luciérnagas (solo variante oscura) ---------- */
+    .luciernaga {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #ebd0ae;
+        box-shadow: 0 0 10px 3px rgba(235, 208, 174, 0.45);
+        opacity: 0;
+        animation: titilar 4.5s ease-in-out infinite, vagar 9s ease-in-out infinite alternate;
+        animation-delay: var(--del);
+    }
+
+    @keyframes titilar {
+        0%, 100% { opacity: 0; }
+        50%      { opacity: 0.75; }
+    }
+
+    @keyframes vagar {
+        from { transform: translate(0, 0); }
+        to   { transform: translate(18px, -24px); }
+    }
+
+    /* ---------- Responsive: menos símbolos y más tenues en móvil ---------- */
+    @media (max-width: 899px) {
+        .simbolo.amplio { display: none; }
+        .simbolo { scale: 0.75; }
+        .fondo-animado.claro .simbolo { opacity: 0.08; }
+    }
+
+    /* ---------- Accesibilidad: sin movimiento si el usuario lo pide ---------- */
+    @media (prefers-reduced-motion: reduce) {
+        .simbolo,
+        .luciernaga {
+            animation: none;
+        }
+        .luciernaga { opacity: 0.4; }
+    }
+</style>
